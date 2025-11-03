@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.ArrayList; // ArrayList import 추가
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -11,8 +12,10 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        Collections.sort(numbers);
-        this.numbers = Collections.unmodifiableList(numbers);
+        // 수정: 새로운 수정 가능한 리스트를 생성하여 정렬
+        List<Integer> sortedNumbers = new ArrayList<>(numbers);
+        Collections.sort(sortedNumbers);
+        this.numbers = Collections.unmodifiableList(sortedNumbers);
     }
 
     private void validate(List<Integer> numbers) {
