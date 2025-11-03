@@ -1,7 +1,7 @@
 package lotto.domain;
 
+import java.util.Collections;
 import java.util.List;
-import lotto.Lotto;
 
 public class Lottos {
     private final List<Lotto> lottos;
@@ -12,5 +12,9 @@ public class Lottos {
 
     public int getLottoCount() {
         return lottos.size();
+    }
+
+    public List<Lotto> getLottos() {
+        return Collections.unmodifiableList(lottos);
     }
 }
